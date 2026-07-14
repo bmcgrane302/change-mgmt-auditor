@@ -1,0 +1,19 @@
+{
+  "name": "task2-control-check",
+  "version": "1.0.0",
+  "description": "Automated GitHub change management control scanner",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "src/run.js",
+  "scripts": {
+    "scan": "node --env-file=.env src/run.js",
+    "mock-server": "node mock-server/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "octokit": "^4.1.0"
+  },
+  "devDependencies": {}
+}

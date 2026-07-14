@@ -1,0 +1,23 @@
+services:
+  mock-server:
+    build: .
+    image: task2-control-check
+    entrypoint: ["node", "mock-server/index.js"]
+    ports:
+      - "4000:4000"
+
+  control-check:
+    build: .
+    image: task2-control-check
+    depends_on:
+      - mock-server
+    env_file:
+      - .env
+    environment:
+      - OUTPUT_PATH=/app/data/results.json
+      - POST_ENDPOINT=http://mock-server:4000/scan-results
+    volumes:
+      - ./data:/app/data
+    # Placeholder target — override with:
+    #   docker compose run --rm control-check --owner <owner> --repo <repo> --branch <branch>
+    command: ["--owner", "octocat", "--repo", "Hello-World", "--branch", "main"]
