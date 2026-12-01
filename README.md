@@ -22,5 +22,3 @@ reported to an external API — the intended location for tamper-evident storage
 production deployment (stubbed locally here). See
 [`task2-control-check/README.md`](./task2-control-check/README.md) for build/run instructions
 and sample output.
-
-test
